@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Resume Matcher</title>
+<style>
+body{font-family:Arial;background:#f4f4f9;padding:20px;text-align:center}
+.box{background:white;padding:20px;border-radius:10px;max-width:600px;margin:auto}
+textarea{width:95%;height:100px;margin:10px;padding:10px}
+button{background:#7c3aed;color:white;padding:12px 20px;border:none;border-radius:8px;font-size:16px}
+#result{font-size:22px;font-weight:bold;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>AI Resume Matcher ✨</h1>
+<p>Paste your resume and job description</p>
+<textarea id="resume" placeholder="Paste your Resume here..."></textarea>
+<textarea id="job" placeholder="Paste Job Description here..."></textarea><br>
+<button onclick="check()">Check Match Score</button>
+<div id="result"></div>
+</div>
+<script>
+function check(){
+let r=document.getElementById("resume").value.toLowerCase().split(" ");
+let j=document.getElementById("job").value.toLowerCase().split(" ");
+let match=j.filter(w=>r.includes(w) && w.length>3).length;
+let score=Math.min(100, Math.round(match/j.length*100));
+document.getElementById("result").innerText="Your Match Score: "+score+"%";
+}
+</script>
+</body>
+</html>
